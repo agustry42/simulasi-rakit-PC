@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulator Merakit PC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .component-slot {
+            transition: all 0.3s ease;
+        }
+        .component-slot:hover {
+            transform: scale(1.02);
+        }
+        .installed {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        .empty-slot {
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            border: 2px dashed #9ca3af;
+        }
+        .component-card {
+            transition: all 0.2s ease;
+        }
+        .component-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 min-h-screen text-white">
+    <div class="container mx-auto px-4 py-6">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold mb-2">🖥️ Simulator Merakit PC</h1>
+            <p class="text-blue-200">Rakit PC impian Anda untuk berbagai kebutuhan</p>
+        </div>
+
+        <!-- Preset Buttons -->
+        <div class="flex flex-wrap justify-center gap-4 mb-8">
+            <button onclick="loadPreset('office')" class="bg-green-600 hover:bg-green-700 px-6 py-3 rounded-lg font-semibold transition-colors">
+                📊 PC Kantor
+            </button>
+            <button onclick="loadPreset('gaming')" class="bg-red-600 hover:bg-red-700 px-6 py-3 rounded-lg font-semibold transition-colors">
+                🎮 PC Gaming
+            </button>
+            <button onclick="loadPreset('server')" class="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-lg font-semibold transition-colors">
+                🖥️ PC Server
+            </button>
+            <button onclick="clearBuild()" class="bg-gray-600 hover:bg-gray-700 px-6 py-3 rounded-lg font-semibold transition-colors">
+                🗑️ Reset
+            </button>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- PC Build Area -->
+            <div class="bg-black/30 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                <h2 class="text-2xl font-bold mb-6 text-center">🔧 Rakitan PC Anda</h2>
+                
+                <div class="space-y-4">
+                    <!-- CPU Slot -->
+                    <div id="cpu-slot" class="component-slot empty-slot p-4 rounded-lg cursor-pointer" onclick="showComponents('cpu')">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-semibold">🔲 Processor (CPU)</h3>
+                                <p id="cpu-name" class="text-sm text-gray-400">Klik untuk memilih CPU</p>
+                            </div>
+                            <div id="cpu-price" class="text-right text-sm font-mono"></div>
+                        </div>
+                    </div>
+
+                    <!-- GPU Slot -->
+                    <div id="gpu-slot" class="component-slot empty-slot p-4 rounded-lg cursor-pointer" onclick="showComponents('gpu')">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-semibold">🎨 Graphics Card (GPU)</h3>
+                                <p id="gpu-name" class="text-sm text-gray-400">Klik untuk memilih GPU</p>
+                            </div>
+                            <div id="gpu-price" class="text-right text-sm font-mono"></div>
+                        </div>
+                    </div>
+
+                    <!-- RAM Slot -->
+                    <div id="ram-slot" class="component-slot empty-slot p-4 rounded-lg cursor-pointer" onclick="showComponents('ram')">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-semibold">💾 Memory (RAM)</h3>
+                                <p id="ram-name" class="text-sm text-gray-400">Klik untuk memilih RAM</p>
+                            </div>
+                            <div id="ram-price" class="text-right text-sm font-mono"></div>
+                        </div>
+                    </div>
+
+                    <!-- Storage Slot -->
+                    <div id="storage-slot" class="component-slot empty-slot p-4 rounded-lg cursor-pointer" onclick="showComponents('storage')">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-semibold">💿 Storage</h3>
+                                <p id="storage-name" class="text-sm text-gray-400">Klik untuk memilih Storage</p>
+                            </div>
+                            <div id="storage-price" class="text-right text-sm font-mono"></div>
+                        </div>
+                    </div>
+
+                    <!-- Motherboard Slot -->
+                    <div id="motherboard-slot" class="component-slot empty-slot p-4 rounded-lg cursor-pointer" onclick="showComponents('motherboard')">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-semibold">🔌 Motherboard</h3>
+                                <p id="motherboard-name" class="text-sm text-gray-400">Klik untuk memilih Motherboard</p>
+                            </div>
+                            <div id="motherboard-price" class="text-right text-sm font-mono"></div>
+                        </div>
+                    </div>
+
+                    <!-- PSU Slot -->
+                    <div id="psu-slot" class="component-slot empty-slot p-4 rounded-lg cursor-pointer" onclick="showComponents('psu')">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-semibold">⚡ Power Supply (PSU)</h3>
+                                <p id="psu-name" class="text-sm text-gray-400">Klik untuk memilih PSU</p>
+                            </div>
+                            <div id="psu-price" class="text-right text-sm font-mono"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total Price -->
+                <div class="mt-6 p-4 bg-gradient-to-r from-yellow-600 to-orange-600 rounded-lg">
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-semibold">💰 Total Harga:</span>
+                        <span id="total-price" class="text-xl font-bold">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Performance Score -->
+                <div class="mt-4 p-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-semibold">📊 Skor Performa:</span>
+                        <span id="performance-score" class="font-bold">0/100</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-3">
+                        <div id="performance-bar" class="bg-gradient-to-r from-green-400 to-blue-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Components Selection -->
+            <div class="bg-black/30 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                <h2 class="text-2xl font-bold mb-6 text-center">🛒 Pilih Komponen</h2>
+                
+                <div class="mb-4">
+                    <select id="component-category" onchange="showComponents(this.value)" class="w-full p-3 bg-gray-800 border border-gray-600 rounded-lg text-white">
+                        <option value="">Pilih kategori komponen</option>
+                        <option value="cpu">🔲 Processor (CPU)</option>
+                        <option value="gpu">🎨 Graphics Card (GPU)</option>
+                        <option value="ram">💾 Memory (RAM)</option>
+                        <option value="storage">💿 Storage</option>
+                        <option value="motherboard">🔌 Motherboard</option>
+                        <option value="psu">⚡ Power Supply (PSU)</option>
+                    </select>
+                </div>
+
+                <div id="components-list" class="space-y-3 max-h-96 overflow-y-auto">
+                    <div class="text-center text-gray-400 py-8">
+                        Pilih kategori komponen di atas untuk melihat pilihan yang tersedia
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Build Analysis -->
+        <div class="mt-8 bg-black/30 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+            <h2 class="text-2xl font-bold mb-4 text-center">📋 Analisis Rakitan</h2>
+            <div id="build-analysis" class="text-center text-gray-400">
+                Mulai merakit PC untuk melihat analisis performa dan kompatibilitas
+            </div>
+        </div>
+
+        <!-- Compatibility Quiz -->
+        <div class="mt-8 bg-black/30 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+            <h2 class="text-2xl font-bold mb-4 text-center">🧠 Kuis Kompatibilitas</h2>
+            <div id="compatibility-quiz" class="hidden">
+                <div class="bg-yellow-900/50 p-4 rounded-lg mb-4">
+                    <h3 class="font-semibold mb-2">⚠️ Masalah Kompatibilitas Terdeteksi!</h3>
+                    <p id="quiz-question" class="mb-4"></p>
+                    <div id="quiz-options" class="space-y-2"></div>
+                    <button id="quiz-submit" onclick="submitQuizAnswer()" class="mt-4 bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-semibold transition-colors">
+                        Jawab
+                    </button>
+                </div>
+                <div id="quiz-result" class="hidden mt-4 p-4 rounded-lg"></div>
+            </div>
+        </div>
+
+        <!-- Case Studies -->
+        <div class="mt-8 bg-black/30 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+            <h2 class="text-2xl font-bold mb-4 text-center">📚 Studi Kasus Kompatibilitas</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-red-900/30 p-4 rounded-lg border border-red-500/30">
+                    <h3 class="font-semibold text-red-400 mb-2">❌ Kasus: Bottleneck CPU-GPU</h3>
+                    <p class="text-sm mb-3">Seorang gamer memasang RTX 4090 dengan Intel i3-12100F. Hasilnya performa gaming tidak optimal karena CPU tidak mampu mengimbangi GPU yang powerful.</p>
+                    <button onclick="showCaseStudy('bottleneck')" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm">
+                        Pelajari Solusi
+                    </button>
+                </div>
+
+                <div class="bg-yellow-900/30 p-4 rounded-lg border border-yellow-500/30">
+                    <h3 class="font-semibold text-yellow-400 mb-2">⚠️ Kasus: PSU Tidak Cukup</h3>
+                    <p class="text-sm mb-3">PC gaming dengan RTX 3070 dan i7-12700F menggunakan PSU 450W. Sistem sering restart saat gaming karena daya tidak mencukupi.</p>
+                    <button onclick="showCaseStudy('psu')" class="bg-yellow-600 hover:bg-yellow-700 px-3 py-1 rounded text-sm">
+                        Pelajari Solusi
+                    </button>
+                </div>
+
+                <div class="bg-blue-900/30 p-4 rounded-lg border border-blue-500/30">
+                    <h3 class="font-semibold text-blue-400 mb-2">🔧 Kasus: Socket Tidak Cocok</h3>
+                    <p class="text-sm mb-3">Motherboard H610 (LGA1700) dipasangkan dengan AMD Ryzen 5 5600X (AM4). Komponen tidak bisa dipasang karena socket berbeda.</p>
+                    <button onclick="showCaseStudy('socket')" class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm">
+                        Pelajari Solusi
+                    </button>
+                </div>
+
+                <div class="bg-green-900/30 p-4 rounded-lg border border-green-500/30">
+                    <h3 class="font-semibold text-green-400 mb-2">✅ Kasus: Build Seimbang</h3>
+                    <p class="text-sm mb-3">PC gaming dengan RTX 3060, i5-12400F, 16GB RAM, dan PSU 650W. Semua komponen seimbang dan bekerja optimal.</p>
+                    <button onclick="showCaseStudy('balanced')" class="bg-green-600 hover:bg-green-700 px-3 py-1 rounded text-sm">
+                        Lihat Analisis
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Case Study Modal -->
+        <div id="case-study-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+            <div class="bg-gray-900 rounded-xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto border border-white/20">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="modal-title" class="text-xl font-bold"></h3>
+                    <button onclick="closeCaseStudy()" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+                </div>
+                <div id="modal-content"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-16 bg-black/40 backdrop-blur-sm border-t border-white/20">
+            <div class="container mx-auto px-4 py-8">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Brand Section -->
+                    <div class="text-center md:text-left">
+                        <h3 class="text-xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                            🖥️ PC Builder Simulator
+                        </h3>
+                        <div class="mb-3 text-sm">
+                            <p class="text-yellow-300 font-semibold">🏫 SMK PK PASIM PLUS</p>
+                            <p class="text-gray-400">Build by Agus Tryanto</p>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Platform edukasi interaktif untuk belajar merakit PC dengan simulasi kompatibilitas real-time dan analisis performa mendalam.
+                        </p>
+                    </div>
+
+                    <!-- Features Section -->
+                    <div class="text-center">
+                        <h4 class="font-semibold mb-3 text-blue-300">✨ Fitur Unggulan</h4>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>🔍 Cek Kompatibilitas Real-time</li>
+                            <li>📊 Analisis Performa Detail</li>
+                            <li>🧠 Kuis Pembelajaran Interaktif</li>
+                            <li>💡 Studi Kasus Praktis</li>
+                            <li>⚡ Simulasi Konsumsi Daya</li>
+                        </ul>
+                    </div>
+
+                    <!-- Connect Section -->
+                    <div class="text-center md:text-right">
+                        <h4 class="font-semibold mb-3 text-purple-300">🌐 Connect With Us</h4>
+                        <div class="flex justify-center md:justify-end space-x-4 mb-4">
+                            <a href="https://pasimcreativeschool.com/" target="_blank" class="bg-green-600 hover:bg-green-700 p-2 rounded-lg transition-colors" title="Website PASIM">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </a>
+                            <a href="https://www.instagram.com/smkpasim.official/" target="_blank" class="bg-pink-600 hover:bg-pink-700 p-2 rounded-lg transition-colors" title="Instagram SMK PASIM">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </a>
+                            <a href="https://pasimcreativeschool.com/" target="_blank" class="bg-blue-600 hover:bg-blue-700 p-2 rounded-lg transition-colors" title="Website PASIM">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H6.9C4.29 7 2.2 9.09 2.2 11.7v.6c0 2.61 2.09 4.7 4.7 4.7H11v-1.9H6.9c-1.71 0-3.1-1.39-3.1-3.1V12zM8 13h8v-2H8v2zm5-6h4.1c1.71 0 3.1 1.39 3.1 3.1v.6c0 1.71-1.39 3.1-3.1 3.1H13v1.9h4.1c2.61 0 4.7-2.09 4.7-4.7v-.6C21.8 9.09 19.71 7 17.1 7H13v1.9z"/>
+                                </svg>
+                            </a>
+                            <a href="https://www.youtube.com/@PASIMChannel" target="_blank" class="bg-red-600 hover:bg-red-700 p-2 rounded-lg transition-colors" title="YouTube PASIM Channel">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                </svg>
+                            </a>
+                        </div>
+                        <p class="text-xs text-gray-400">
+                            Visit our website & follow Instagram untuk info terbaru
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bottom Bar -->
+                <div class="border-t border-white/10 mt-8 pt-6">
+                    <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                        <div class="text-sm text-gray-400">
+                            © 2025 SMK PK PASIM PLUS. Made with ❤️ by Agus Tryanto for PC enthusiasts.
+                        </div>
+                        <div class="flex space-x-6 text-sm">
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">Contact</a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">About</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const components = {
+            cpu: [
+                // Intel Budget
+                { name: 'Intel Core i3-10100F', price: 1200000, performance: 20, type: 'budget', socket: 'LGA1200', power: 65 },
+                { name: 'Intel Core i3-12100F', price: 1650000, performance: 25, type: 'budget', socket: 'LGA1700', power: 58 },
+                { name: 'Intel Core i3-13100F', price: 1850000, performance: 28, type: 'budget', socket: 'LGA1700', power: 60 },
+                
+                // Intel Mid-Range
+                { name: 'Intel Core i5-11400F', price: 2200000, performance: 38, type: 'mid', socket: 'LGA1200', power: 65 },
+                { name: 'Intel Core i5-12400F', price: 2750000, performance: 45, type: 'mid', socket: 'LGA1700', power: 65 },
+                { name: 'Intel Core i5-13400F', price: 3200000, performance: 50, type: 'mid', socket: 'LGA1700', power: 65 },
+                { name: 'Intel Core i5-13600K', price: 4100000, performance: 58, type: 'mid', socket: 'LGA1700', power: 125 },
+                
+                // Intel High-End
+                { name: 'Intel Core i7-12700F', price: 4800000, performance: 70, type: 'high', socket: 'LGA1700', power: 65 },
+                { name: 'Intel Core i7-13700F', price: 5500000, performance: 75, type: 'high', socket: 'LGA1700', power: 65 },
+                { name: 'Intel Core i7-13700K', price: 6200000, performance: 78, type: 'high', socket: 'LGA1700', power: 125 },
+                
+                // Intel Extreme
+                { name: 'Intel Core i9-12900K', price: 7500000, performance: 85, type: 'extreme', socket: 'LGA1700', power: 125 },
+                { name: 'Intel Core i9-13900K', price: 8800000, performance: 92, type: 'extreme', socket: 'LGA1700', power: 125 },
+                { name: 'Intel Core i9-13900KS', price: 11500000, performance: 95, type: 'extreme', socket: 'LGA1700', power: 150 },
+                
+                // AMD Budget
+                { name: 'AMD Ryzen 3 3300X', price: 1400000, performance: 22, type: 'budget', socket: 'AM4', power: 65 },
+                { name: 'AMD Ryzen 5 3600', price: 1950000, performance: 35, type: 'budget', socket: 'AM4', power: 65 },
+                
+                // AMD Mid-Range
+                { name: 'AMD Ryzen 5 5500', price: 2100000, performance: 38, type: 'mid', socket: 'AM4', power: 65 },
+                { name: 'AMD Ryzen 5 5600', price: 2400000, performance: 42, type: 'mid', socket: 'AM4', power: 65 },
+                { name: 'AMD Ryzen 5 5600X', price: 2800000, performance: 45, type: 'mid', socket: 'AM4', power: 65 },
+                { name: 'AMD Ryzen 5 7600X', price: 3800000, performance: 52, type: 'mid', socket: 'AM5', power: 105 },
+                
+                // AMD High-End
+                { name: 'AMD Ryzen 7 5700X', price: 3600000, performance: 62, type: 'high', socket: 'AM4', power: 65 },
+                { name: 'AMD Ryzen 7 5800X', price: 4200000, performance: 68, type: 'high', socket: 'AM4', power: 105 },
+                { name: 'AMD Ryzen 7 7700X', price: 5200000, performance: 72, type: 'high', socket: 'AM5', power: 105 },
+                { name: 'AMD Ryzen 7 7800X3D', price: 6800000, performance: 80, type: 'high', socket: 'AM5', power: 120 },
+                
+                // AMD Extreme
+                { name: 'AMD Ryzen 9 5900X', price: 6200000, performance: 82, type: 'extreme', socket: 'AM4', power: 105 },
+                { name: 'AMD Ryzen 9 5950X', price: 8500000, performance: 88, type: 'extreme', socket: 'AM4', power: 105 },
+                { name: 'AMD Ryzen 9 7900X', price: 7800000, performance: 85, type: 'extreme', socket: 'AM5', power: 170 },
+                { name: 'AMD Ryzen 9 7950X', price: 10200000, performance: 90, type: 'extreme', socket: 'AM5', power: 170 }
+            ],
+            gpu: [
+                // Integrated
+                { name: 'Integrated Graphics', price: 0, performance: 5, type: 'office', power: 15 },
+                
+                // Budget GPUs
+                { name: 'GT 1030', price: 1200000, performance: 12, type: 'budget', power: 30 },
+                { name: 'GTX 1650', price: 2100000, performance: 25, type: 'budget', power: 75 },
+                { name: 'GTX 1660', price: 2800000, performance: 32, type: 'budget', power: 120 },
+                { name: 'GTX 1660 Super', price: 3200000, performance: 35, type: 'budget', power: 125 },
+                { name: 'RTX 3050', price: 3800000, performance: 38, type: 'budget', power: 130 },
+                
+                // Mid-Range GPUs
+                { name: 'RTX 2060', price: 4200000, performance: 42, type: 'mid', power: 160 },
+                { name: 'RTX 3060', price: 4800000, performance: 48, type: 'mid', power: 170 },
+                { name: 'RTX 3060 Ti', price: 6200000, performance: 55, type: 'mid', power: 200 },
+                { name: 'RTX 4060', price: 5800000, performance: 50, type: 'mid', power: 115 },
+                { name: 'RTX 4060 Ti', price: 7200000, performance: 58, type: 'mid', power: 165 },
+                { name: 'RX 6600', price: 4500000, performance: 45, type: 'mid', power: 132 },
+                { name: 'RX 6600 XT', price: 5500000, performance: 52, type: 'mid', power: 160 },
+                
+                // High-End GPUs
+                { name: 'RTX 3070', price: 7800000, performance: 65, type: 'high', power: 220 },
+                { name: 'RTX 3070 Ti', price: 8800000, performance: 68, type: 'high', power: 290 },
+                { name: 'RTX 4070', price: 9200000, performance: 70, type: 'high', power: 200 },
+                { name: 'RTX 4070 Ti', price: 11800000, performance: 75, type: 'high', power: 285 },
+                { name: 'RX 6700 XT', price: 7200000, performance: 62, type: 'high', power: 230 },
+                { name: 'RX 6800', price: 8500000, performance: 68, type: 'high', power: 250 },
+                { name: 'RX 6800 XT', price: 9800000, performance: 72, type: 'high', power: 300 },
+                
+                // Extreme GPUs
+                { name: 'RTX 3080', price: 12500000, performance: 78, type: 'extreme', power: 320 },
+                { name: 'RTX 3080 Ti', price: 14200000, performance: 82, type: 'extreme', power: 350 },
+                { name: 'RTX 3090', price: 18500000, performance: 88, type: 'extreme', power: 350 },
+                { name: 'RTX 4080', price: 16800000, performance: 85, type: 'extreme', power: 320 },
+                { name: 'RTX 4090', price: 26500000, performance: 100, type: 'extreme', power: 450 },
+                { name: 'RX 6900 XT', price: 12800000, performance: 75, type: 'extreme', power: 300 },
+                { name: 'RX 7800 XT', price: 9800000, performance: 72, type: 'extreme', power: 263 },
+                { name: 'RX 7900 XTX', price: 15200000, performance: 88, type: 'extreme', power: 355 }
+            ],
+            ram: [
+                // DDR4 Budget
+                { name: '8GB DDR4-2400 Single', price: 380000, performance: 12, type: 'budget', power: 3, memType: 'DDR4' },
+                { name: '8GB DDR4-2666 Single', price: 420000, performance: 15, type: 'budget', power: 3, memType: 'DDR4' },
+                { name: '16GB DDR4-2666 Kit (2x8GB)', price: 850000, performance: 25, type: 'budget', power: 5, memType: 'DDR4' },
+                
+                // DDR4 Mid-Range
+                { name: '16GB DDR4-3200 Kit (2x8GB)', price: 950000, performance: 30, type: 'mid', power: 5, memType: 'DDR4' },
+                { name: '16GB DDR4-3600 Kit (2x8GB)', price: 1150000, performance: 32, type: 'mid', power: 6, memType: 'DDR4' },
+                { name: '32GB DDR4-3200 Kit (2x16GB)', price: 1850000, performance: 45, type: 'mid', power: 8, memType: 'DDR4' },
+                { name: '32GB DDR4-3600 Kit (2x16GB)', price: 2200000, performance: 48, type: 'mid', power: 8, memType: 'DDR4' },
+                
+                // DDR4 High-End
+                { name: '32GB DDR4-4000 Kit (2x16GB)', price: 2800000, performance: 52, type: 'high', power: 10, memType: 'DDR4' },
+                { name: '64GB DDR4-3200 Kit (2x32GB)', price: 3600000, performance: 60, type: 'high', power: 12, memType: 'DDR4' },
+                { name: '64GB DDR4-3600 Kit (2x32GB)', price: 4200000, performance: 62, type: 'high', power: 14, memType: 'DDR4' },
+                
+                // DDR5 Mid-Range
+                { name: '16GB DDR5-4800 Kit (2x8GB)', price: 1450000, performance: 35, type: 'mid', power: 6, memType: 'DDR5' },
+                { name: '16GB DDR5-5600 Kit (2x8GB)', price: 1650000, performance: 38, type: 'mid', power: 7, memType: 'DDR5' },
+                { name: '32GB DDR5-4800 Kit (2x16GB)', price: 2800000, performance: 55, type: 'mid', power: 10, memType: 'DDR5' },
+                { name: '32GB DDR5-5600 Kit (2x16GB)', price: 3200000, performance: 58, type: 'mid', power: 12, memType: 'DDR5' },
+                
+                // DDR5 High-End
+                { name: '32GB DDR5-6000 Kit (2x16GB)', price: 3800000, performance: 62, type: 'high', power: 14, memType: 'DDR5' },
+                { name: '64GB DDR5-5600 Kit (2x32GB)', price: 6200000, performance: 70, type: 'high', power: 18, memType: 'DDR5' },
+                { name: '64GB DDR5-6000 Kit (2x32GB)', price: 7200000, performance: 72, type: 'high', power: 20, memType: 'DDR5' },
+                
+                // DDR5 Extreme/Server
+                { name: '128GB DDR5-4800 Kit (4x32GB)', price: 12500000, performance: 80, type: 'server', power: 32, memType: 'DDR5' },
+                { name: '128GB DDR5-5600 Kit (4x32GB)', price: 14800000, performance: 85, type: 'server', power: 36, memType: 'DDR5' }
+            ],
+            storage: [
+                // HDD Budget
+                { name: '500GB HDD 7200RPM', price: 450000, performance: 10, type: 'budget', power: 6 },
+                { name: '1TB HDD 7200RPM', price: 650000, performance: 12, type: 'budget', power: 8 },
+                { name: '2TB HDD 7200RPM', price: 950000, performance: 14, type: 'budget', power: 10 },
+                { name: '4TB HDD 7200RPM', price: 1650000, performance: 16, type: 'budget', power: 12 },
+                
+                // SSD SATA Budget-Mid
+                { name: '120GB SSD SATA', price: 280000, performance: 20, type: 'budget', power: 2 },
+                { name: '240GB SSD SATA', price: 420000, performance: 22, type: 'budget', power: 3 },
+                { name: '480GB SSD SATA', price: 750000, performance: 25, type: 'mid', power: 3 },
+                { name: '1TB SSD SATA', price: 1350000, performance: 28, type: 'mid', power: 4 },
+                { name: '2TB SSD SATA', price: 2650000, performance: 30, type: 'mid', power: 5 },
+                
+                // NVMe Gen3 Mid-Range
+                { name: '256GB NVMe Gen3', price: 520000, performance: 35, type: 'mid', power: 4 },
+                { name: '512GB NVMe Gen3', price: 850000, performance: 38, type: 'mid', power: 5 },
+                { name: '1TB NVMe Gen3', price: 1450000, performance: 42, type: 'mid', power: 6 },
+                { name: '2TB NVMe Gen3', price: 2850000, performance: 45, type: 'mid', power: 8 },
+                
+                // NVMe Gen4 High-End
+                { name: '512GB NVMe Gen4', price: 1200000, performance: 50, type: 'high', power: 6 },
+                { name: '1TB NVMe Gen4', price: 1950000, performance: 55, type: 'high', power: 7 },
+                { name: '2TB NVMe Gen4', price: 3650000, performance: 60, type: 'high', power: 9 },
+                { name: '4TB NVMe Gen4', price: 7200000, performance: 65, type: 'extreme', power: 12 },
+                
+                // High-Performance NVMe
+                { name: '1TB NVMe Gen4 Pro', price: 2450000, performance: 62, type: 'extreme', power: 8 },
+                { name: '2TB NVMe Gen4 Pro', price: 4850000, performance: 68, type: 'extreme', power: 10 },
+                { name: '4TB NVMe Gen4 Pro', price: 9500000, performance: 72, type: 'extreme', power: 15 },
+                { name: '8TB NVMe Gen4 Enterprise', price: 18500000, performance: 75, type: 'server', power: 20 }
+            ],
+            motherboard: [
+                // Intel LGA1200 Budget
+                { name: 'H410M Basic', price: 650000, performance: 12, type: 'budget', socket: 'LGA1200', memSupport: 'DDR4', power: 8 },
+                { name: 'B460M Pro', price: 950000, performance: 18, type: 'budget', socket: 'LGA1200', memSupport: 'DDR4', power: 10 },
+                
+                // Intel LGA1700 Budget
+                { name: 'H610M Basic', price: 850000, performance: 15, type: 'budget', socket: 'LGA1700', memSupport: 'DDR4', power: 10 },
+                { name: 'H610M WiFi', price: 1050000, performance: 18, type: 'budget', socket: 'LGA1700', memSupport: 'DDR4', power: 12 },
+                { name: 'B660M Pro', price: 1350000, performance: 22, type: 'mid', socket: 'LGA1700', memSupport: 'DDR4', power: 15 },
+                { name: 'B660M WiFi', price: 1650000, performance: 25, type: 'mid', socket: 'LGA1700', memSupport: 'DDR4', power: 15 },
+                
+                // Intel LGA1700 Mid-High
+                { name: 'B760M Pro', price: 1850000, performance: 28, type: 'mid', socket: 'LGA1700', memSupport: 'DDR4/DDR5', power: 18 },
+                { name: 'Z690 Gaming', price: 2850000, performance: 35, type: 'high', socket: 'LGA1700', memSupport: 'DDR4/DDR5', power: 20 },
+                { name: 'Z690 Pro WiFi', price: 3450000, performance: 38, type: 'high', socket: 'LGA1700', memSupport: 'DDR4/DDR5', power: 22 },
+                { name: 'Z790 Gaming', price: 3850000, performance: 42, type: 'high', socket: 'LGA1700', memSupport: 'DDR5', power: 25 },
+                { name: 'Z790 Extreme', price: 5200000, performance: 48, type: 'extreme', socket: 'LGA1700', memSupport: 'DDR5', power: 28 },
+                { name: 'Z790 Godlike', price: 8500000, performance: 55, type: 'extreme', socket: 'LGA1700', memSupport: 'DDR5', power: 35 },
+                
+                // AMD AM4 Budget-Mid
+                { name: 'A320M Basic', price: 750000, performance: 12, type: 'budget', socket: 'AM4', memSupport: 'DDR4', power: 8 },
+                { name: 'B450M Pro', price: 1050000, performance: 18, type: 'budget', socket: 'AM4', memSupport: 'DDR4', power: 10 },
+                { name: 'B550M Pro', price: 1350000, performance: 22, type: 'mid', socket: 'AM4', memSupport: 'DDR4', power: 12 },
+                { name: 'B550 Gaming', price: 1850000, performance: 28, type: 'mid', socket: 'AM4', memSupport: 'DDR4', power: 15 },
+                { name: 'X570 Gaming', price: 2650000, performance: 35, type: 'high', socket: 'AM4', memSupport: 'DDR4', power: 18 },
+                { name: 'X570 Pro WiFi', price: 3450000, performance: 38, type: 'high', socket: 'AM4', memSupport: 'DDR4', power: 20 },
+                
+                // AMD AM5
+                { name: 'B650M Pro', price: 2200000, performance: 30, type: 'mid', socket: 'AM5', memSupport: 'DDR5', power: 15 },
+                { name: 'B650 Gaming', price: 2850000, performance: 35, type: 'mid', socket: 'AM5', memSupport: 'DDR5', power: 18 },
+                { name: 'X670E Gaming', price: 4200000, performance: 45, type: 'high', socket: 'AM5', memSupport: 'DDR5', power: 22 },
+                { name: 'X670E Extreme', price: 6500000, performance: 52, type: 'extreme', socket: 'AM5', memSupport: 'DDR5', power: 28 },
+                
+                // Server/Workstation
+                { name: 'Server Board LGA4189', price: 8500000, performance: 60, type: 'server', socket: 'LGA4189', memSupport: 'DDR5', power: 40 },
+                { name: 'Workstation TRX40', price: 12500000, performance: 65, type: 'server', socket: 'TRX40', memSupport: 'DDR4', power: 45 }
+            ],
+            psu: [
+                // Budget PSUs
+                { name: '400W 80+ White', price: 450000, performance: 12, type: 'budget', wattage: 400 },
+                { name: '450W 80+ Bronze', price: 580000, performance: 15, type: 'budget', wattage: 450 },
+                { name: '500W 80+ Bronze', price: 680000, performance: 18, type: 'budget', wattage: 500 },
+                { name: '550W 80+ Bronze', price: 780000, performance: 20, type: 'budget', wattage: 550 },
+                
+                // Mid-Range PSUs
+                { name: '600W 80+ Bronze', price: 850000, performance: 22, type: 'mid', wattage: 600 },
+                { name: '650W 80+ Bronze', price: 950000, performance: 24, type: 'mid', wattage: 650 },
+                { name: '650W 80+ Gold', price: 1250000, performance: 28, type: 'mid', wattage: 650 },
+                { name: '700W 80+ Gold', price: 1450000, performance: 30, type: 'mid', wattage: 700 },
+                { name: '750W 80+ Gold', price: 1650000, performance: 32, type: 'mid', wattage: 750 },
+                
+                // High-End PSUs
+                { name: '750W 80+ Gold Modular', price: 1950000, performance: 35, type: 'high', wattage: 750 },
+                { name: '850W 80+ Gold Modular', price: 2350000, performance: 38, type: 'high', wattage: 850 },
+                { name: '1000W 80+ Gold Modular', price: 2850000, performance: 42, type: 'high', wattage: 1000 },
+                { name: '1000W 80+ Platinum', price: 3450000, performance: 45, type: 'extreme', wattage: 1000 },
+                
+                // Extreme/Server PSUs
+                { name: '1200W 80+ Platinum', price: 4200000, performance: 48, type: 'extreme', wattage: 1200 },
+                { name: '1300W 80+ Titanium', price: 5500000, performance: 52, type: 'extreme', wattage: 1300 },
+                { name: '1600W 80+ Titanium', price: 7200000, performance: 55, type: 'server', wattage: 1600 },
+                { name: '2000W 80+ Titanium', price: 12500000, performance: 60, type: 'server', wattage: 2000 }
+            ]
+        };
+
+        const presets = {
+            office: {
+                cpu: 'Intel Core i3-12100F',
+                gpu: 'Integrated Graphics',
+                ram: '8GB DDR4-2666',
+                storage: '256GB SSD SATA',
+                motherboard: 'H610M Basic',
+                psu: '450W 80+ Bronze'
+            },
+            gaming: {
+                cpu: 'Intel Core i5-12400F',
+                gpu: 'RTX 3060',
+                ram: '16GB DDR4-3200',
+                storage: '512GB SSD NVMe',
+                motherboard: 'B660M Pro',
+                psu: '650W 80+ Gold'
+            },
+            server: {
+                cpu: 'AMD Ryzen 9 5900X',
+                gpu: 'Integrated Graphics',
+                ram: '64GB DDR5-5600',
+                storage: '2TB SSD NVMe Gen4',
+                motherboard: 'Server Board Dual CPU',
+                psu: '1000W 80+ Platinum'
+            }
+        };
+
+        let currentBuild = {
+            cpu: null,
+            gpu: null,
+            ram: null,
+            storage: null,
+            motherboard: null,
+            psu: null
+        };
+
+        function formatPrice(price) {
+            return 'Rp ' + price.toLocaleString('id-ID');
+        }
+
+        function showComponents(category) {
+            if (!category) return;
+            
+            document.getElementById('component-category').value = category;
+            const componentsList = document.getElementById('components-list');
+            
+            componentsList.innerHTML = '';
+            
+            components[category].forEach(component => {
+                const div = document.createElement('div');
+                div.className = 'component-card bg-gray-800 hover:bg-gray-700 p-4 rounded-lg cursor-pointer border border-gray-600';
+                div.onclick = () => selectComponent(category, component);
+                
+                div.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="font-semibold">${component.name}</h4>
+                            <p class="text-sm text-gray-400">Performa: ${component.performance}/100</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-green-400">${formatPrice(component.price)}</div>
+                            <div class="text-xs text-gray-400">${component.type}</div>
+                        </div>
+                    </div>
+                `;
+                
+                componentsList.appendChild(div);
+            });
+        }
+
+        function selectComponent(category, component) {
+            currentBuild[category] = component;
+            
+            const slot = document.getElementById(`${category}-slot`);
+            const nameElement = document.getElementById(`${category}-name`);
+            const priceElement = document.getElementById(`${category}-price`);
+            
+            slot.className = 'component-slot installed p-4 rounded-lg cursor-pointer';
+            nameElement.textContent = component.name;
+            nameElement.className = 'text-sm text-white';
+            priceElement.textContent = formatPrice(component.price);
+            
+            updateTotalPrice();
+            updatePerformanceScore();
+            updateBuildAnalysis();
+        }
+
+        function updateTotalPrice() {
+            let total = 0;
+            Object.values(currentBuild).forEach(component => {
+                if (component) total += component.price;
+            });
+            
+            document.getElementById('total-price').textContent = formatPrice(total);
+        }
+
+        function updatePerformanceScore() {
+            let totalPerformance = 0;
+            let componentCount = 0;
+            
+            Object.values(currentBuild).forEach(component => {
+                if (component) {
+                    totalPerformance += component.performance;
+                    componentCount++;
+                }
+            });
+            
+            const averagePerformance = componentCount > 0 ? Math.round(totalPerformance / componentCount) : 0;
+            
+            document.getElementById('performance-score').textContent = `${averagePerformance}/100`;
+            document.getElementById('performance-bar').style.width = `${averagePerformance}%`;
+        }
+
+        function updateBuildAnalysis() {
+            const analysis = document.getElementById('build-analysis');
+            const installedComponents = Object.values(currentBuild).filter(c => c !== null).length;
+            
+            if (installedComponents === 0) {
+                analysis.innerHTML = 'Mulai merakit PC untuk melihat analisis performa dan kompatibilitas';
+                document.getElementById('compatibility-quiz').classList.add('hidden');
+                return;
+            }
+            
+            // Check compatibility issues
+            const compatibilityIssues = checkCompatibility();
+            
+            let analysisText = `<div class="grid md:grid-cols-2 gap-4 text-left">`;
+            
+            // Compatibility check
+            if (compatibilityIssues.length > 0) {
+                analysisText += `<div class="bg-red-900/50 p-4 rounded-lg border border-red-500/50">
+                    <h3 class="font-semibold mb-2 text-red-400">❌ Masalah Kompatibilitas</h3>`;
+                compatibilityIssues.forEach(issue => {
+                    analysisText += `<p class="text-sm mb-1">• ${issue}</p>`;
+                });
+                analysisText += `</div>`;
+                
+                // Show quiz for first compatibility issue
+                showCompatibilityQuiz(compatibilityIssues[0]);
+            } else if (installedComponents >= 3) {
+                analysisText += `<div class="bg-green-900/50 p-4 rounded-lg border border-green-500/50">
+                    <h3 class="font-semibold mb-2 text-green-400">✅ Kompatibilitas</h3>
+                    <p class="text-sm">Semua komponen kompatibel!</p>
+                </div>`;
+                document.getElementById('compatibility-quiz').classList.add('hidden');
+            }
+            
+            // Power consumption analysis
+            const totalPower = calculateTotalPower();
+            const psuWattage = currentBuild.psu ? currentBuild.psu.wattage : 0;
+            const powerEfficiency = psuWattage > 0 ? Math.round((totalPower / psuWattage) * 100) : 0;
+            
+            let powerColor = 'text-green-400';
+            let powerStatus = 'Aman';
+            if (powerEfficiency > 80) { powerColor = 'text-red-400'; powerStatus = 'Berbahaya'; }
+            else if (powerEfficiency > 60) { powerColor = 'text-yellow-400'; powerStatus = 'Perhatian'; }
+            
+            analysisText += `<div class="bg-yellow-900/50 p-4 rounded-lg">
+                <h3 class="font-semibold mb-2">⚡ Konsumsi Daya</h3>
+                <p>Total: ${totalPower}W / ${psuWattage}W</p>
+                <p>Status: <span class="${powerColor}">${powerStatus}</span></p>
+                <p class="text-sm">Efisiensi: ${powerEfficiency}%</p>
+            </div>`;
+            
+            // Completeness check
+            analysisText += `<div class="bg-blue-900/50 p-4 rounded-lg">
+                <h3 class="font-semibold mb-2">📋 Kelengkapan</h3>
+                <p>${installedComponents}/6 komponen</p>
+                ${installedComponents === 6 ? '<p class="text-green-400">✅ Lengkap!</p>' : '<p class="text-yellow-400">⚠️ Belum lengkap</p>'}
+            </div>`;
+            
+            // Performance analysis
+            let totalPerf = 0;
+            Object.values(currentBuild).forEach(c => { if (c) totalPerf += c.performance; });
+            const avgPerf = installedComponents > 0 ? Math.round(totalPerf / installedComponents) : 0;
+            
+            let perfCategory = 'Rendah';
+            let perfColor = 'text-red-400';
+            if (avgPerf >= 70) { perfCategory = 'Sangat Tinggi'; perfColor = 'text-purple-400'; }
+            else if (avgPerf >= 50) { perfCategory = 'Tinggi'; perfColor = 'text-green-400'; }
+            else if (avgPerf >= 30) { perfCategory = 'Sedang'; perfColor = 'text-yellow-400'; }
+            
+            analysisText += `<div class="bg-purple-900/50 p-4 rounded-lg">
+                <h3 class="font-semibold mb-2">📊 Performa</h3>
+                <p>Kategori: <span class="${perfColor}">${perfCategory}</span></p>
+                <p class="text-sm">${getUsageRecommendation(avgPerf)}</p>
+            </div>`;
+            
+            analysisText += `</div>`;
+            
+            // Detailed recommendations
+            if (installedComponents >= 4) {
+                analysisText += `<div class="mt-4 p-4 bg-gray-900/50 rounded-lg">
+                    <h3 class="font-semibold mb-2">💡 Rekomendasi Detail</h3>
+                    <p class="text-sm">${getDetailedRecommendation(currentBuild)}</p>
+                </div>`;
+            }
+            
+            analysis.innerHTML = analysisText;
+        }
+
+        function checkCompatibility() {
+            const issues = [];
+            
+            // Check CPU-Motherboard socket compatibility
+            if (currentBuild.cpu && currentBuild.motherboard) {
+                if (currentBuild.cpu.socket !== currentBuild.motherboard.socket) {
+                    issues.push(`Socket tidak cocok: CPU ${currentBuild.cpu.socket} vs Motherboard ${currentBuild.motherboard.socket}`);
+                }
+            }
+            
+            // Check RAM-Motherboard compatibility
+            if (currentBuild.ram && currentBuild.motherboard) {
+                const ramType = currentBuild.ram.memType;
+                const mbSupport = currentBuild.motherboard.memSupport;
+                if (!mbSupport.includes(ramType)) {
+                    issues.push(`RAM ${ramType} tidak didukung motherboard (mendukung: ${mbSupport})`);
+                }
+            }
+            
+            // Check PSU power sufficiency
+            if (currentBuild.psu) {
+                const totalPower = calculateTotalPower();
+                const psuWattage = currentBuild.psu.wattage;
+                if (totalPower > psuWattage * 0.8) {
+                    issues.push(`PSU tidak cukup: butuh ~${totalPower}W, tersedia ${psuWattage}W`);
+                }
+            }
+            
+            // Check CPU-GPU bottleneck
+            if (currentBuild.cpu && currentBuild.gpu && currentBuild.gpu.name !== 'Integrated Graphics') {
+                const cpuPerf = currentBuild.cpu.performance;
+                const gpuPerf = currentBuild.gpu.performance;
+                const perfDiff = Math.abs(cpuPerf - gpuPerf);
+                
+                if (perfDiff > 40) {
+                    if (cpuPerf < gpuPerf) {
+                        issues.push(`CPU bottleneck: CPU terlalu lemah untuk GPU ini`);
+                    } else {
+                        issues.push(`GPU bottleneck: GPU terlalu lemah untuk CPU ini`);
+                    }
+                }
+            }
+            
+            return issues;
+        }
+
+        function calculateTotalPower() {
+            let total = 50; // Base system power
+            
+            if (currentBuild.cpu) total += currentBuild.cpu.power;
+            if (currentBuild.gpu) total += currentBuild.gpu.power;
+            if (currentBuild.ram) total += currentBuild.ram.power;
+            if (currentBuild.storage) total += currentBuild.storage.power;
+            if (currentBuild.motherboard) total += currentBuild.motherboard.power;
+            
+            return total;
+        }
+
+        let currentQuiz = null;
+
+        function showCompatibilityQuiz(issue) {
+            const quizContainer = document.getElementById('compatibility-quiz');
+            const questionElement = document.getElementById('quiz-question');
+            const optionsElement = document.getElementById('quiz-options');
+            
+            // Generate quiz based on issue type
+            if (issue.includes('Socket tidak cocok')) {
+                currentQuiz = {
+                    question: `Anda menemukan masalah: "${issue}". Apa solusi terbaik?`,
+                    options: [
+                        { text: 'Ganti CPU dengan socket yang sama dengan motherboard', correct: true, explanation: 'Benar! CPU dan motherboard harus memiliki socket yang sama agar bisa dipasang.' },
+                        { text: 'Paksa memasang CPU ke motherboard', correct: false, explanation: 'Salah! Memaksa memasang dapat merusak komponen.' },
+                        { text: 'Gunakan adapter socket', correct: false, explanation: 'Salah! Tidak ada adapter untuk socket CPU yang berbeda.' },
+                        { text: 'Abaikan masalah ini', correct: false, explanation: 'Salah! Socket yang tidak cocok membuat PC tidak bisa dirakit.' }
+                    ]
+                };
+            } else if (issue.includes('RAM') && issue.includes('tidak didukung')) {
+                currentQuiz = {
+                    question: `Anda menemukan masalah: "${issue}". Apa yang harus dilakukan?`,
+                    options: [
+                        { text: 'Ganti RAM dengan tipe yang didukung motherboard', correct: true, explanation: 'Benar! RAM harus sesuai dengan tipe yang didukung motherboard (DDR4/DDR5).' },
+                        { text: 'Ganti motherboard yang mendukung RAM ini', correct: false, explanation: 'Bisa, tapi lebih mahal. Lebih baik ganti RAM.' },
+                        { text: 'Gunakan adapter RAM', correct: false, explanation: 'Salah! Tidak ada adapter untuk tipe RAM yang berbeda.' },
+                        { text: 'Tetap pasang, pasti bisa', correct: false, explanation: 'Salah! RAM dengan tipe berbeda tidak akan bisa dipasang.' }
+                    ]
+                };
+            } else if (issue.includes('PSU tidak cukup')) {
+                currentQuiz = {
+                    question: `Anda menemukan masalah: "${issue}". Bagaimana solusinya?`,
+                    options: [
+                        { text: 'Upgrade PSU dengan wattage yang lebih tinggi', correct: true, explanation: 'Benar! PSU harus mampu menyuplai daya untuk semua komponen dengan margin keamanan.' },
+                        { text: 'Kurangi komponen yang dipasang', correct: false, explanation: 'Tidak praktis, lebih baik upgrade PSU.' },
+                        { text: 'Gunakan 2 PSU sekaligus', correct: false, explanation: 'Salah! Sistem PC standar hanya menggunakan 1 PSU.' },
+                        { text: 'Abaikan, PSU pasti kuat', correct: false, explanation: 'Salah! PSU yang tidak cukup dapat menyebabkan sistem tidak stabil atau rusak.' }
+                    ]
+                };
+            } else if (issue.includes('bottleneck')) {
+                currentQuiz = {
+                    question: `Anda menemukan masalah: "${issue}". Apa dampaknya?`,
+                    options: [
+                        { text: 'Performa tidak optimal, komponen kuat tidak terpakai maksimal', correct: true, explanation: 'Benar! Bottleneck membuat komponen yang lebih kuat tidak bisa bekerja maksimal.' },
+                        { text: 'PC tidak akan bisa menyala', correct: false, explanation: 'Salah! Bottleneck tidak mencegah PC menyala, hanya mengurangi performa.' },
+                        { text: 'Komponen akan rusak', correct: false, explanation: 'Salah! Bottleneck tidak merusak komponen, hanya mengurangi efisiensi.' },
+                        { text: 'Tidak ada dampak apa-apa', correct: false, explanation: 'Salah! Bottleneck mengurangi performa keseluruhan sistem.' }
+                    ]
+                };
+            }
+            
+            questionElement.textContent = currentQuiz.question;
+            optionsElement.innerHTML = '';
+            
+            currentQuiz.options.forEach((option, index) => {
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <label class="flex items-center space-x-2 cursor-pointer p-2 rounded hover:bg-gray-700">
+                        <input type="radio" name="quiz-answer" value="${index}" class="text-blue-600">
+                        <span>${option.text}</span>
+                    </label>
+                `;
+                optionsElement.appendChild(div);
+            });
+            
+            quizContainer.classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+        }
+
+        function submitQuizAnswer() {
+            const selectedAnswer = document.querySelector('input[name="quiz-answer"]:checked');
+            if (!selectedAnswer) {
+                alert('Pilih jawaban terlebih dahulu!');
+                return;
+            }
+            
+            const answerIndex = parseInt(selectedAnswer.value);
+            const selectedOption = currentQuiz.options[answerIndex];
+            const resultElement = document.getElementById('quiz-result');
+            
+            if (selectedOption.correct) {
+                resultElement.className = 'mt-4 p-4 rounded-lg bg-green-900/50 border border-green-500/50';
+                resultElement.innerHTML = `
+                    <h4 class="font-semibold text-green-400 mb-2">✅ Jawaban Benar!</h4>
+                    <p class="text-sm">${selectedOption.explanation}</p>
+                `;
+            } else {
+                resultElement.className = 'mt-4 p-4 rounded-lg bg-red-900/50 border border-red-500/50';
+                resultElement.innerHTML = `
+                    <h4 class="font-semibold text-red-400 mb-2">❌ Jawaban Salah</h4>
+                    <p class="text-sm">${selectedOption.explanation}</p>
+                    <p class="text-sm mt-2"><strong>Jawaban yang benar:</strong> ${currentQuiz.options.find(o => o.correct).text}</p>
+                `;
+            }
+            
+            resultElement.classList.remove('hidden');
+            document.getElementById('quiz-submit').style.display = 'none';
+        }
+
+        function getUsageRecommendation(performance) {
+            if (performance >= 70) return 'Gaming 4K, Rendering, Server High-End';
+            if (performance >= 50) return 'Gaming 1440p, Content Creation';
+            if (performance >= 30) return 'Gaming 1080p, Multitasking';
+            return 'Office, Browsing, Tugas Ringan';
+        }
+
+        function getDetailedRecommendation(build) {
+            const cpu = build.cpu;
+            const gpu = build.gpu;
+            const ram = build.ram;
+            
+            if (!cpu || !gpu || !ram) return 'Lengkapi komponen untuk rekomendasi detail';
+            
+            let recommendations = [];
+            
+            if (gpu.name === 'Integrated Graphics') {
+                recommendations.push('Cocok untuk pekerjaan kantor, browsing, dan multimedia ringan');
+            } else if (gpu.performance >= 70) {
+                recommendations.push('Excellent untuk gaming 4K dan content creation profesional');
+            } else if (gpu.performance >= 40) {
+                recommendations.push('Bagus untuk gaming 1440p dan streaming');
+            } else {
+                recommendations.push('Cocok untuk gaming 1080p dan editing video ringan');
+            }
+            
+            if (ram.name.includes('64GB') || ram.name.includes('128GB')) {
+                recommendations.push('RAM besar cocok untuk virtualisasi dan server workload');
+            }
+            
+            return recommendations.join('. ');
+        }
+
+        function loadPreset(type) {
+            const preset = presets[type];
+            
+            Object.keys(preset).forEach(category => {
+                const component = components[category].find(c => c.name === preset[category]);
+                if (component) {
+                    selectComponent(category, component);
+                }
+            });
+            
+            // Show success message
+            const analysis = document.getElementById('build-analysis');
+            analysis.innerHTML = `<div class="text-center p-4 bg-green-900/50 rounded-lg">
+                <h3 class="text-xl font-semibold mb-2">✅ Preset ${type.charAt(0).toUpperCase() + type.slice(1)} Dimuat!</h3>
+                <p>Konfigurasi PC untuk ${type === 'office' ? 'kantor' : type === 'gaming' ? 'gaming' : 'server'} telah diterapkan.</p>
+            </div>`;
+        }
+
+        function clearBuild() {
+            currentBuild = {
+                cpu: null,
+                gpu: null,
+                ram: null,
+                storage: null,
+                motherboard: null,
+                psu: null
+            };
+            
+            Object.keys(currentBuild).forEach(category => {
+                const slot = document.getElementById(`${category}-slot`);
+                const nameElement = document.getElementById(`${category}-name`);
+                const priceElement = document.getElementById(`${category}-price`);
+                
+                slot.className = 'component-slot empty-slot p-4 rounded-lg cursor-pointer';
+                nameElement.textContent = `Klik untuk memilih ${category.toUpperCase()}`;
+                nameElement.className = 'text-sm text-gray-400';
+                priceElement.textContent = '';
+            });
+            
+            document.getElementById('total-price').textContent = 'Rp 0';
+            document.getElementById('performance-score').textContent = '0/100';
+            document.getElementById('performance-bar').style.width = '0%';
+            document.getElementById('build-analysis').innerHTML = 'Mulai merakit PC untuk melihat analisis performa dan kompatibilitas';
+            document.getElementById('components-list').innerHTML = '<div class="text-center text-gray-400 py-8">Pilih kategori komponen di atas untuk melihat pilihan yang tersedia</div>';
+            document.getElementById('component-category').value = '';
+            document.getElementById('compatibility-quiz').classList.add('hidden');
+        }
+
+        function showCaseStudy(caseType) {
+            const modal = document.getElementById('case-study-modal');
+            const title = document.getElementById('modal-title');
+            const content = document.getElementById('modal-content');
+            
+            const caseStudies = {
+                bottleneck: {
+                    title: '🔍 Studi Kasus: CPU-GPU Bottleneck',
+                    content: `
+                        <div class="space-y-4">
+                            <div class="bg-red-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-red-400 mb-2">❌ Masalah</h4>
+                                <p class="text-sm">Seorang gamer membeli RTX 4090 (performa 100) dan memasangkannya dengan Intel i3-12100F (performa 25). Hasilnya:</p>
+                                <ul class="text-sm mt-2 space-y-1 ml-4">
+                                    <li>• Frame rate game tidak sesuai ekspektasi</li>
+                                    <li>• GPU usage hanya 60-70% saat gaming</li>
+                                    <li>• CPU usage selalu 100%</li>
+                                    <li>• Investasi GPU mahal terbuang sia-sia</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-blue-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-400 mb-2">🔍 Analisis</h4>
+                                <p class="text-sm">CPU i3-12100F tidak mampu memproses data cukup cepat untuk "memberi makan" RTX 4090. Ini seperti menggunakan selang kecil untuk mengisi kolam besar - GPU menunggu data dari CPU.</p>
+                            </div>
+                            
+                            <div class="bg-green-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-400 mb-2">✅ Solusi</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• <strong>Upgrade CPU:</strong> Ganti ke i7-12700F atau i9-12900K</li>
+                                    <li>• <strong>Downgrade GPU:</strong> Gunakan RTX 3060 yang lebih seimbang</li>
+                                    <li>• <strong>Aturan praktis:</strong> Selisih performa CPU-GPU maksimal 20-30 poin</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-yellow-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-yellow-400 mb-2">💡 Tips Pencegahan</h4>
+                                <p class="text-sm">Selalu cek kompatibilitas performa sebelum membeli. Gunakan simulator ini untuk menghindari bottleneck!</p>
+                            </div>
+                        </div>
+                    `
+                },
+                psu: {
+                    title: '⚡ Studi Kasus: PSU Tidak Mencukupi',
+                    content: `
+                        <div class="space-y-4">
+                            <div class="bg-red-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-red-400 mb-2">❌ Masalah</h4>
+                                <p class="text-sm">PC gaming dengan spesifikasi:</p>
+                                <ul class="text-sm mt-2 space-y-1 ml-4">
+                                    <li>• CPU: i7-12700F (65W)</li>
+                                    <li>• GPU: RTX 3070 (220W)</li>
+                                    <li>• RAM: 16GB (5W)</li>
+                                    <li>• Storage: SSD NVMe (7W)</li>
+                                    <li>• Motherboard: 20W</li>
+                                    <li>• <strong>Total: ~367W + sistem = ~417W</strong></li>
+                                    <li>• <strong>PSU: 450W (efisiensi 93%)</strong></li>
+                                </ul>
+                                <p class="text-sm mt-2 text-red-300">Sistem sering restart saat gaming intensif!</p>
+                            </div>
+                            
+                            <div class="bg-blue-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-400 mb-2">🔍 Analisis</h4>
+                                <p class="text-sm">PSU 450W dengan efisiensi 93% = 418W daya aktual. Sistem butuh 417W, margin keamanan hanya 1W! Saat ada spike daya (boost clock GPU/CPU), PSU overload dan shutdown untuk proteksi.</p>
+                            </div>
+                            
+                            <div class="bg-green-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-400 mb-2">✅ Solusi</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• <strong>Upgrade PSU:</strong> Minimal 650W untuk margin 50%</li>
+                                    <li>• <strong>Aturan 80%:</strong> Jangan gunakan lebih dari 80% kapasitas PSU</li>
+                                    <li>• <strong>Pilih 80+ Gold:</strong> Efisiensi lebih baik, panas lebih rendah</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-yellow-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-yellow-400 mb-2">⚠️ Bahaya PSU Kurang</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Sistem tidak stabil, sering restart</li>
+                                    <li>• Komponen bisa rusak karena tegangan tidak stabil</li>
+                                    <li>• PSU cepat panas dan umur pendek</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                socket: {
+                    title: '🔧 Studi Kasus: Socket Tidak Kompatibel',
+                    content: `
+                        <div class="space-y-4">
+                            <div class="bg-red-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-red-400 mb-2">❌ Masalah</h4>
+                                <p class="text-sm">Seorang pemula membeli:</p>
+                                <ul class="text-sm mt-2 space-y-1 ml-4">
+                                    <li>• <strong>CPU:</strong> AMD Ryzen 5 5600X (Socket AM4)</li>
+                                    <li>• <strong>Motherboard:</strong> H610M Basic (Socket LGA1700)</li>
+                                </ul>
+                                <p class="text-sm mt-2 text-red-300">CPU tidak bisa dipasang ke motherboard!</p>
+                            </div>
+                            
+                            <div class="bg-blue-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-400 mb-2">🔍 Penjelasan Socket</h4>
+                                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                    <div>
+                                        <p class="font-semibold text-blue-300">Intel Sockets:</p>
+                                        <ul class="space-y-1 ml-2">
+                                            <li>• LGA1700: 12th gen (i3/i5/i7/i9-12xxx)</li>
+                                            <li>• LGA1200: 10th-11th gen</li>
+                                            <li>• LGA4189: Server/Workstation</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-red-300">AMD Sockets:</p>
+                                        <ul class="space-y-1 ml-2">
+                                            <li>• AM4: Ryzen 1000-5000 series</li>
+                                            <li>• AM5: Ryzen 7000 series</li>
+                                            <li>• TR4: Threadripper</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-green-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-400 mb-2">✅ Solusi</h4>
+                                <p class="text-sm mb-2">Pilih salah satu:</p>
+                                <ul class="text-sm space-y-1">
+                                    <li>• <strong>Opsi 1:</strong> Ganti CPU ke Intel i5-12400F (LGA1700)</li>
+                                    <li>• <strong>Opsi 2:</strong> Ganti motherboard ke B550M AMD (AM4)</li>
+                                    <li>• <strong>Rekomendasi:</strong> Ganti motherboard lebih murah daripada CPU</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-yellow-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-yellow-400 mb-2">💡 Tips Memilih</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Tentukan CPU dulu, baru pilih motherboard yang cocok</li>
+                                    <li>• Cek socket compatibility di spesifikasi</li>
+                                    <li>• Gunakan simulator ini untuk verifikasi!</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                balanced: {
+                    title: '✅ Studi Kasus: Build Seimbang Optimal',
+                    content: `
+                        <div class="space-y-4">
+                            <div class="bg-green-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-400 mb-2">✅ Spesifikasi Seimbang</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• <strong>CPU:</strong> Intel i5-12400F (45 performa, 65W, LGA1700)</li>
+                                    <li>• <strong>GPU:</strong> RTX 3060 (50 performa, 170W)</li>
+                                    <li>• <strong>RAM:</strong> 16GB DDR4-3200 (30 performa, 5W)</li>
+                                    <li>• <strong>Storage:</strong> 512GB NVMe SSD (40 performa, 5W)</li>
+                                    <li>• <strong>Motherboard:</strong> B660M Pro (25 performa, 15W, LGA1700, DDR4)</li>
+                                    <li>• <strong>PSU:</strong> 650W 80+ Gold (25 performa, 650W)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-blue-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-400 mb-2">📊 Analisis Keseimbangan</h4>
+                                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                    <div>
+                                        <p class="font-semibold mb-1">Kompatibilitas:</p>
+                                        <ul class="space-y-1">
+                                            <li>✅ Socket: LGA1700 ↔ LGA1700</li>
+                                            <li>✅ RAM: DDR4 ↔ DDR4</li>
+                                            <li>✅ Daya: 310W ↔ 650W (48%)</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold mb-1">Performa:</p>
+                                        <ul class="space-y-1">
+                                            <li>✅ CPU-GPU: 45 vs 50 (seimbang)</li>
+                                            <li>✅ RAM cukup untuk gaming 1080p</li>
+                                            <li>✅ SSD untuk loading cepat</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-purple-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-purple-400 mb-2">🎮 Performa Gaming</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• <strong>1080p Ultra:</strong> 60-80 FPS di game AAA</li>
+                                    <li>• <strong>1080p High:</strong> 80-100+ FPS</li>
+                                    <li>• <strong>1440p Medium:</strong> 50-70 FPS</li>
+                                    <li>• <strong>Streaming:</strong> Bisa streaming 1080p 60fps</li>
+                                    <li>• <strong>Multitasking:</strong> Gaming + browser + Discord lancar</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-yellow-900/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-yellow-400 mb-2">💰 Analisis Value</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• <strong>Total:</strong> ~Rp 12.500.000</li>
+                                    <li>• <strong>Price/Performance:</strong> Excellent</li>
+                                    <li>• <strong>Upgrade Path:</strong> Bisa upgrade GPU ke RTX 4060/4070</li>
+                                    <li>• <strong>Durability:</strong> Relevan 3-4 tahun ke depan</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-900/50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-300 mb-2">🔧 Mengapa Build Ini Optimal?</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Tidak ada bottleneck signifikan</li>
+                                    <li>• PSU dengan margin keamanan 50%</li>
+                                    <li>• Semua komponen tier yang sama (mid-range)</li>
+                                    <li>• Harga seimbang, tidak ada komponen yang terlalu mahal/murah</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+            
+            const study = caseStudies[caseType];
+            title.textContent = study.title;
+            content.innerHTML = study.content;
+            modal.classList.remove('hidden');
+        }
+
+        function closeCaseStudy() {
+            document.getElementById('case-study-modal').classList.add('hidden');
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'972fac93d0721333',t:'MTc1NTgzNzQzOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
