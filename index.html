@@ -324,46 +324,87 @@
     <script>
         const components = {
             cpu: [
-                // Intel Budget
-                { name: 'Intel Core i3-10100F', price: 1200000, performance: 20, type: 'budget', socket: 'LGA1200', power: 65 },
-                { name: 'Intel Core i3-12100F', price: 1650000, performance: 25, type: 'budget', socket: 'LGA1700', power: 58 },
-                { name: 'Intel Core i3-13100F', price: 1850000, performance: 28, type: 'budget', socket: 'LGA1700', power: 60 },
+                // Intel 9th Gen (LGA1151)
+                { name: 'Intel Core i3-9100F', price: 950000, performance: 16, type: 'budget', socket: 'LGA1151', power: 65 },
+                { name: 'Intel Core i5-9400F', price: 1450000, performance: 28, type: 'budget', socket: 'LGA1151', power: 65 },
+                { name: 'Intel Core i5-9600K', price: 1850000, performance: 32, type: 'mid', socket: 'LGA1151', power: 95 },
+                { name: 'Intel Core i7-9700F', price: 2650000, performance: 48, type: 'mid', socket: 'LGA1151', power: 65 },
+                { name: 'Intel Core i7-9700K', price: 3200000, performance: 52, type: 'high', socket: 'LGA1151', power: 95 },
+                { name: 'Intel Core i9-9900K', price: 4500000, performance: 65, type: 'high', socket: 'LGA1151', power: 95 },
                 
-                // Intel Mid-Range
-                { name: 'Intel Core i5-11400F', price: 2200000, performance: 38, type: 'mid', socket: 'LGA1200', power: 65 },
+                // Intel 10th Gen (LGA1200)
+                { name: 'Intel Core i3-10100', price: 1100000, performance: 18, type: 'budget', socket: 'LGA1200', power: 65 },
+                { name: 'Intel Core i3-10100F', price: 1000000, performance: 18, type: 'budget', socket: 'LGA1200', power: 65 },
+                { name: 'Intel Core i5-10400', price: 1650000, performance: 32, type: 'budget', socket: 'LGA1200', power: 65 },
+                { name: 'Intel Core i5-10400F', price: 1550000, performance: 32, type: 'budget', socket: 'LGA1200', power: 65 },
+                { name: 'Intel Core i5-10600K', price: 2200000, performance: 38, type: 'mid', socket: 'LGA1200', power: 125 },
+                { name: 'Intel Core i7-10700', price: 2850000, performance: 52, type: 'mid', socket: 'LGA1200', power: 65 },
+                { name: 'Intel Core i7-10700F', price: 2750000, performance: 52, type: 'mid', socket: 'LGA1200', power: 65 },
+                { name: 'Intel Core i7-10700K', price: 3450000, performance: 58, type: 'high', socket: 'LGA1200', power: 125 },
+                { name: 'Intel Core i9-10900K', price: 4850000, performance: 72, type: 'high', socket: 'LGA1200', power: 125 },
+                
+                // Intel 11th Gen (LGA1200)
+                { name: 'Intel Core i3-11100', price: 1250000, performance: 20, type: 'budget', socket: 'LGA1200', power: 65 },
+                { name: 'Intel Core i5-11400', price: 1950000, performance: 35, type: 'budget', socket: 'LGA1200', power: 65 },
+                { name: 'Intel Core i5-11400F', price: 1850000, performance: 35, type: 'budget', socket: 'LGA1200', power: 65 },
+                { name: 'Intel Core i5-11600K', price: 2650000, performance: 42, type: 'mid', socket: 'LGA1200', power: 125 },
+                { name: 'Intel Core i7-11700', price: 3200000, performance: 55, type: 'mid', socket: 'LGA1200', power: 65 },
+                { name: 'Intel Core i7-11700F', price: 3100000, performance: 55, type: 'mid', socket: 'LGA1200', power: 65 },
+                { name: 'Intel Core i7-11700K', price: 3850000, performance: 62, type: 'high', socket: 'LGA1200', power: 125 },
+                { name: 'Intel Core i9-11900K', price: 5200000, performance: 75, type: 'high', socket: 'LGA1200', power: 125 },
+                
+                // Intel 12th Gen (LGA1700)
+                { name: 'Intel Core i3-12100', price: 1750000, performance: 25, type: 'budget', socket: 'LGA1700', power: 60 },
+                { name: 'Intel Core i3-12100F', price: 1650000, performance: 25, type: 'budget', socket: 'LGA1700', power: 58 },
+                { name: 'Intel Core i5-12400', price: 2850000, performance: 45, type: 'mid', socket: 'LGA1700', power: 65 },
                 { name: 'Intel Core i5-12400F', price: 2750000, performance: 45, type: 'mid', socket: 'LGA1700', power: 65 },
+                { name: 'Intel Core i5-12600K', price: 3650000, performance: 55, type: 'mid', socket: 'LGA1700', power: 125 },
+                { name: 'Intel Core i7-12700', price: 4950000, performance: 70, type: 'high', socket: 'LGA1700', power: 65 },
+                { name: 'Intel Core i7-12700F', price: 4800000, performance: 70, type: 'high', socket: 'LGA1700', power: 65 },
+                { name: 'Intel Core i7-12700K', price: 5650000, performance: 75, type: 'high', socket: 'LGA1700', power: 125 },
+                { name: 'Intel Core i9-12900K', price: 7500000, performance: 85, type: 'extreme', socket: 'LGA1700', power: 125 },
+                
+                // Intel 13th Gen (LGA1700)
+                { name: 'Intel Core i3-13100F', price: 1850000, performance: 28, type: 'budget', socket: 'LGA1700', power: 60 },
                 { name: 'Intel Core i5-13400F', price: 3200000, performance: 50, type: 'mid', socket: 'LGA1700', power: 65 },
                 { name: 'Intel Core i5-13600K', price: 4100000, performance: 58, type: 'mid', socket: 'LGA1700', power: 125 },
-                
-                // Intel High-End
-                { name: 'Intel Core i7-12700F', price: 4800000, performance: 70, type: 'high', socket: 'LGA1700', power: 65 },
                 { name: 'Intel Core i7-13700F', price: 5500000, performance: 75, type: 'high', socket: 'LGA1700', power: 65 },
                 { name: 'Intel Core i7-13700K', price: 6200000, performance: 78, type: 'high', socket: 'LGA1700', power: 125 },
-                
-                // Intel Extreme
-                { name: 'Intel Core i9-12900K', price: 7500000, performance: 85, type: 'extreme', socket: 'LGA1700', power: 125 },
                 { name: 'Intel Core i9-13900K', price: 8800000, performance: 92, type: 'extreme', socket: 'LGA1700', power: 125 },
                 { name: 'Intel Core i9-13900KS', price: 11500000, performance: 95, type: 'extreme', socket: 'LGA1700', power: 150 },
                 
-                // AMD Budget
-                { name: 'AMD Ryzen 3 3300X', price: 1400000, performance: 22, type: 'budget', socket: 'AM4', power: 65 },
-                { name: 'AMD Ryzen 5 3600', price: 1950000, performance: 35, type: 'budget', socket: 'AM4', power: 65 },
+                // AMD 2nd Gen Ryzen (AM4)
+                { name: 'AMD Ryzen 3 2200G', price: 850000, performance: 15, type: 'budget', socket: 'AM4', power: 65 },
+                { name: 'AMD Ryzen 5 2600', price: 1350000, performance: 28, type: 'budget', socket: 'AM4', power: 65 },
+                { name: 'AMD Ryzen 5 2600X', price: 1650000, performance: 32, type: 'budget', socket: 'AM4', power: 95 },
+                { name: 'AMD Ryzen 7 2700', price: 2200000, performance: 45, type: 'mid', socket: 'AM4', power: 65 },
+                { name: 'AMD Ryzen 7 2700X', price: 2650000, performance: 48, type: 'mid', socket: 'AM4', power: 105 },
                 
-                // AMD Mid-Range
+                // AMD 3rd Gen Ryzen (AM4)
+                { name: 'AMD Ryzen 3 3100', price: 1100000, performance: 20, type: 'budget', socket: 'AM4', power: 65 },
+                { name: 'AMD Ryzen 3 3300X', price: 1400000, performance: 22, type: 'budget', socket: 'AM4', power: 65 },
+                { name: 'AMD Ryzen 5 3500X', price: 1650000, performance: 32, type: 'budget', socket: 'AM4', power: 65 },
+                { name: 'AMD Ryzen 5 3600', price: 1950000, performance: 35, type: 'budget', socket: 'AM4', power: 65 },
+                { name: 'AMD Ryzen 5 3600X', price: 2350000, performance: 38, type: 'mid', socket: 'AM4', power: 95 },
+                { name: 'AMD Ryzen 7 3700X', price: 2950000, performance: 52, type: 'mid', socket: 'AM4', power: 65 },
+                { name: 'AMD Ryzen 7 3800X', price: 3450000, performance: 55, type: 'high', socket: 'AM4', power: 105 },
+                { name: 'AMD Ryzen 9 3900X', price: 4650000, performance: 72, type: 'high', socket: 'AM4', power: 105 },
+                { name: 'AMD Ryzen 9 3950X', price: 6850000, performance: 78, type: 'extreme', socket: 'AM4', power: 105 },
+                
+                // AMD 5th Gen Ryzen (AM4)
                 { name: 'AMD Ryzen 5 5500', price: 2100000, performance: 38, type: 'mid', socket: 'AM4', power: 65 },
                 { name: 'AMD Ryzen 5 5600', price: 2400000, performance: 42, type: 'mid', socket: 'AM4', power: 65 },
                 { name: 'AMD Ryzen 5 5600X', price: 2800000, performance: 45, type: 'mid', socket: 'AM4', power: 65 },
-                { name: 'AMD Ryzen 5 7600X', price: 3800000, performance: 52, type: 'mid', socket: 'AM5', power: 105 },
-                
-                // AMD High-End
                 { name: 'AMD Ryzen 7 5700X', price: 3600000, performance: 62, type: 'high', socket: 'AM4', power: 65 },
                 { name: 'AMD Ryzen 7 5800X', price: 4200000, performance: 68, type: 'high', socket: 'AM4', power: 105 },
-                { name: 'AMD Ryzen 7 7700X', price: 5200000, performance: 72, type: 'high', socket: 'AM5', power: 105 },
-                { name: 'AMD Ryzen 7 7800X3D', price: 6800000, performance: 80, type: 'high', socket: 'AM5', power: 120 },
-                
-                // AMD Extreme
+                { name: 'AMD Ryzen 7 5800X3D', price: 5850000, performance: 75, type: 'high', socket: 'AM4', power: 105 },
                 { name: 'AMD Ryzen 9 5900X', price: 6200000, performance: 82, type: 'extreme', socket: 'AM4', power: 105 },
                 { name: 'AMD Ryzen 9 5950X', price: 8500000, performance: 88, type: 'extreme', socket: 'AM4', power: 105 },
+                
+                // AMD 7th Gen Ryzen (AM5)
+                { name: 'AMD Ryzen 5 7600X', price: 3800000, performance: 52, type: 'mid', socket: 'AM5', power: 105 },
+                { name: 'AMD Ryzen 7 7700X', price: 5200000, performance: 72, type: 'high', socket: 'AM5', power: 105 },
+                { name: 'AMD Ryzen 7 7800X3D', price: 6800000, performance: 80, type: 'high', socket: 'AM5', power: 120 },
                 { name: 'AMD Ryzen 9 7900X', price: 7800000, performance: 85, type: 'extreme', socket: 'AM5', power: 170 },
                 { name: 'AMD Ryzen 9 7950X', price: 10200000, performance: 90, type: 'extreme', socket: 'AM5', power: 170 }
             ],
@@ -371,39 +412,87 @@
                 // Integrated
                 { name: 'Integrated Graphics', price: 0, performance: 5, type: 'office', power: 15 },
                 
-                // Budget GPUs
+                // Legacy Budget GPUs (GTX 900 Series)
+                { name: 'GTX 950', price: 800000, performance: 8, type: 'budget', power: 90 },
+                { name: 'GTX 960', price: 1100000, performance: 12, type: 'budget', power: 120 },
+                { name: 'GTX 970', price: 1650000, performance: 18, type: 'budget', power: 145 },
+                { name: 'GTX 980', price: 2200000, performance: 22, type: 'budget', power: 165 },
+                
+                // GTX 10 Series
+                { name: 'GTX 1050', price: 1350000, performance: 15, type: 'budget', power: 75 },
+                { name: 'GTX 1050 Ti', price: 1650000, performance: 18, type: 'budget', power: 75 },
+                { name: 'GTX 1060 3GB', price: 1950000, performance: 22, type: 'budget', power: 120 },
+                { name: 'GTX 1060 6GB', price: 2350000, performance: 28, type: 'budget', power: 120 },
+                { name: 'GTX 1070', price: 3200000, performance: 38, type: 'mid', power: 150 },
+                { name: 'GTX 1070 Ti', price: 3650000, performance: 42, type: 'mid', power: 180 },
+                { name: 'GTX 1080', price: 4500000, performance: 48, type: 'mid', power: 180 },
+                { name: 'GTX 1080 Ti', price: 5800000, performance: 55, type: 'high', power: 250 },
+                
+                // GTX 16 Series
                 { name: 'GT 1030', price: 1200000, performance: 12, type: 'budget', power: 30 },
                 { name: 'GTX 1650', price: 2100000, performance: 25, type: 'budget', power: 75 },
+                { name: 'GTX 1650 Super', price: 2450000, performance: 28, type: 'budget', power: 100 },
                 { name: 'GTX 1660', price: 2800000, performance: 32, type: 'budget', power: 120 },
                 { name: 'GTX 1660 Super', price: 3200000, performance: 35, type: 'budget', power: 125 },
-                { name: 'RTX 3050', price: 3800000, performance: 38, type: 'budget', power: 130 },
+                { name: 'GTX 1660 Ti', price: 3650000, performance: 38, type: 'mid', power: 120 },
                 
-                // Mid-Range GPUs
+                // RTX 20 Series
                 { name: 'RTX 2060', price: 4200000, performance: 42, type: 'mid', power: 160 },
+                { name: 'RTX 2060 Super', price: 4850000, performance: 45, type: 'mid', power: 175 },
+                { name: 'RTX 2070', price: 5650000, performance: 52, type: 'mid', power: 175 },
+                { name: 'RTX 2070 Super', price: 6450000, performance: 58, type: 'high', power: 215 },
+                { name: 'RTX 2080', price: 7850000, performance: 62, type: 'high', power: 215 },
+                { name: 'RTX 2080 Super', price: 8650000, performance: 65, type: 'high', power: 250 },
+                { name: 'RTX 2080 Ti', price: 11500000, performance: 72, type: 'extreme', power: 250 },
+                
+                // RTX 30 Series
+                { name: 'RTX 3050', price: 3800000, performance: 38, type: 'budget', power: 130 },
                 { name: 'RTX 3060', price: 4800000, performance: 48, type: 'mid', power: 170 },
                 { name: 'RTX 3060 Ti', price: 6200000, performance: 55, type: 'mid', power: 200 },
-                { name: 'RTX 4060', price: 5800000, performance: 50, type: 'mid', power: 115 },
-                { name: 'RTX 4060 Ti', price: 7200000, performance: 58, type: 'mid', power: 165 },
-                { name: 'RX 6600', price: 4500000, performance: 45, type: 'mid', power: 132 },
-                { name: 'RX 6600 XT', price: 5500000, performance: 52, type: 'mid', power: 160 },
-                
-                // High-End GPUs
                 { name: 'RTX 3070', price: 7800000, performance: 65, type: 'high', power: 220 },
                 { name: 'RTX 3070 Ti', price: 8800000, performance: 68, type: 'high', power: 290 },
-                { name: 'RTX 4070', price: 9200000, performance: 70, type: 'high', power: 200 },
-                { name: 'RTX 4070 Ti', price: 11800000, performance: 75, type: 'high', power: 285 },
-                { name: 'RX 6700 XT', price: 7200000, performance: 62, type: 'high', power: 230 },
-                { name: 'RX 6800', price: 8500000, performance: 68, type: 'high', power: 250 },
-                { name: 'RX 6800 XT', price: 9800000, performance: 72, type: 'high', power: 300 },
-                
-                // Extreme GPUs
                 { name: 'RTX 3080', price: 12500000, performance: 78, type: 'extreme', power: 320 },
                 { name: 'RTX 3080 Ti', price: 14200000, performance: 82, type: 'extreme', power: 350 },
                 { name: 'RTX 3090', price: 18500000, performance: 88, type: 'extreme', power: 350 },
+                { name: 'RTX 3090 Ti', price: 22500000, performance: 92, type: 'extreme', power: 450 },
+                
+                // RTX 40 Series
+                { name: 'RTX 4060', price: 5800000, performance: 50, type: 'mid', power: 115 },
+                { name: 'RTX 4060 Ti', price: 7200000, performance: 58, type: 'mid', power: 165 },
+                { name: 'RTX 4070', price: 9200000, performance: 70, type: 'high', power: 200 },
+                { name: 'RTX 4070 Ti', price: 11800000, performance: 75, type: 'high', power: 285 },
                 { name: 'RTX 4080', price: 16800000, performance: 85, type: 'extreme', power: 320 },
                 { name: 'RTX 4090', price: 26500000, performance: 100, type: 'extreme', power: 450 },
+                
+                // AMD RX 400/500 Series
+                { name: 'RX 460', price: 950000, performance: 10, type: 'budget', power: 75 },
+                { name: 'RX 470', price: 1450000, performance: 18, type: 'budget', power: 120 },
+                { name: 'RX 480', price: 1850000, performance: 22, type: 'budget', power: 150 },
+                { name: 'RX 570', price: 1650000, performance: 20, type: 'budget', power: 150 },
+                { name: 'RX 580', price: 2150000, performance: 25, type: 'budget', power: 185 },
+                { name: 'RX 590', price: 2650000, performance: 28, type: 'budget', power: 225 },
+                
+                // AMD RX 5000 Series
+                { name: 'RX 5500 XT', price: 2450000, performance: 28, type: 'budget', power: 130 },
+                { name: 'RX 5600 XT', price: 3450000, performance: 38, type: 'mid', power: 150 },
+                { name: 'RX 5700', price: 4200000, performance: 45, type: 'mid', power: 180 },
+                { name: 'RX 5700 XT', price: 4850000, performance: 52, type: 'mid', power: 225 },
+                
+                // AMD RX 6000 Series
+                { name: 'RX 6500 XT', price: 2850000, performance: 32, type: 'budget', power: 107 },
+                { name: 'RX 6600', price: 4500000, performance: 45, type: 'mid', power: 132 },
+                { name: 'RX 6600 XT', price: 5500000, performance: 52, type: 'mid', power: 160 },
+                { name: 'RX 6700 XT', price: 7200000, performance: 62, type: 'high', power: 230 },
+                { name: 'RX 6800', price: 8500000, performance: 68, type: 'high', power: 250 },
+                { name: 'RX 6800 XT', price: 9800000, performance: 72, type: 'high', power: 300 },
                 { name: 'RX 6900 XT', price: 12800000, performance: 75, type: 'extreme', power: 300 },
+                { name: 'RX 6950 XT', price: 14500000, performance: 78, type: 'extreme', power: 335 },
+                
+                // AMD RX 7000 Series
+                { name: 'RX 7600', price: 4850000, performance: 48, type: 'mid', power: 165 },
+                { name: 'RX 7700 XT', price: 7500000, performance: 65, type: 'high', power: 245 },
                 { name: 'RX 7800 XT', price: 9800000, performance: 72, type: 'extreme', power: 263 },
+                { name: 'RX 7900 XT', price: 12500000, performance: 82, type: 'extreme', power: 300 },
                 { name: 'RX 7900 XTX', price: 15200000, performance: 88, type: 'extreme', power: 355 }
             ],
             ram: [
@@ -471,41 +560,72 @@
                 { name: '8TB NVMe Gen4 Enterprise', price: 18500000, performance: 75, type: 'server', power: 20 }
             ],
             motherboard: [
-                // Intel LGA1200 Budget
-                { name: 'H410M Basic', price: 650000, performance: 12, type: 'budget', socket: 'LGA1200', memSupport: 'DDR4', power: 8 },
-                { name: 'B460M Pro', price: 950000, performance: 18, type: 'budget', socket: 'LGA1200', memSupport: 'DDR4', power: 10 },
+                // Intel LGA1151 (9th Gen)
+                { name: 'H310M Basic', price: 550000, performance: 10, type: 'budget', socket: 'LGA1151', memSupport: 'DDR4', power: 6 },
+                { name: 'B360M Pro', price: 750000, performance: 15, type: 'budget', socket: 'LGA1151', memSupport: 'DDR4', power: 8 },
+                { name: 'H370 Gaming', price: 950000, performance: 18, type: 'budget', socket: 'LGA1151', memSupport: 'DDR4', power: 10 },
+                { name: 'B365M WiFi', price: 1150000, performance: 20, type: 'mid', socket: 'LGA1151', memSupport: 'DDR4', power: 12 },
+                { name: 'Z390 Gaming', price: 1850000, performance: 28, type: 'mid', socket: 'LGA1151', memSupport: 'DDR4', power: 15 },
+                { name: 'Z390 Pro WiFi', price: 2350000, performance: 32, type: 'high', socket: 'LGA1151', memSupport: 'DDR4', power: 18 },
+                { name: 'Z390 Extreme', price: 3200000, performance: 38, type: 'high', socket: 'LGA1151', memSupport: 'DDR4', power: 22 },
                 
-                // Intel LGA1700 Budget
+                // Intel LGA1200 (10th-11th Gen)
+                { name: 'H410M Basic', price: 650000, performance: 12, type: 'budget', socket: 'LGA1200', memSupport: 'DDR4', power: 8 },
+                { name: 'B460M Pro', price: 850000, performance: 16, type: 'budget', socket: 'LGA1200', memSupport: 'DDR4', power: 10 },
+                { name: 'H470 Gaming', price: 1050000, performance: 18, type: 'budget', socket: 'LGA1200', memSupport: 'DDR4', power: 12 },
+                { name: 'B560M Pro', price: 1250000, performance: 20, type: 'mid', socket: 'LGA1200', memSupport: 'DDR4', power: 12 },
+                { name: 'B560M WiFi', price: 1450000, performance: 22, type: 'mid', socket: 'LGA1200', memSupport: 'DDR4', power: 15 },
+                { name: 'Z490 Gaming', price: 2150000, performance: 30, type: 'mid', socket: 'LGA1200', memSupport: 'DDR4', power: 18 },
+                { name: 'Z490 Pro WiFi', price: 2650000, performance: 32, type: 'high', socket: 'LGA1200', memSupport: 'DDR4', power: 20 },
+                { name: 'Z590 Gaming', price: 2850000, performance: 35, type: 'high', socket: 'LGA1200', memSupport: 'DDR4', power: 20 },
+                { name: 'Z590 Extreme', price: 3850000, performance: 40, type: 'high', socket: 'LGA1200', memSupport: 'DDR4', power: 25 },
+                
+                // Intel LGA1700 (12th-13th Gen)
                 { name: 'H610M Basic', price: 850000, performance: 15, type: 'budget', socket: 'LGA1700', memSupport: 'DDR4', power: 10 },
                 { name: 'H610M WiFi', price: 1050000, performance: 18, type: 'budget', socket: 'LGA1700', memSupport: 'DDR4', power: 12 },
                 { name: 'B660M Pro', price: 1350000, performance: 22, type: 'mid', socket: 'LGA1700', memSupport: 'DDR4', power: 15 },
                 { name: 'B660M WiFi', price: 1650000, performance: 25, type: 'mid', socket: 'LGA1700', memSupport: 'DDR4', power: 15 },
-                
-                // Intel LGA1700 Mid-High
-                { name: 'B760M Pro', price: 1850000, performance: 28, type: 'mid', socket: 'LGA1700', memSupport: 'DDR4/DDR5', power: 18 },
+                { name: 'H670 Gaming', price: 1850000, performance: 26, type: 'mid', socket: 'LGA1700', memSupport: 'DDR4/DDR5', power: 16 },
+                { name: 'B760M Pro', price: 1950000, performance: 28, type: 'mid', socket: 'LGA1700', memSupport: 'DDR4/DDR5', power: 18 },
                 { name: 'Z690 Gaming', price: 2850000, performance: 35, type: 'high', socket: 'LGA1700', memSupport: 'DDR4/DDR5', power: 20 },
                 { name: 'Z690 Pro WiFi', price: 3450000, performance: 38, type: 'high', socket: 'LGA1700', memSupport: 'DDR4/DDR5', power: 22 },
                 { name: 'Z790 Gaming', price: 3850000, performance: 42, type: 'high', socket: 'LGA1700', memSupport: 'DDR5', power: 25 },
+                { name: 'Z790 Pro WiFi', price: 4650000, performance: 45, type: 'extreme', socket: 'LGA1700', memSupport: 'DDR5', power: 26 },
                 { name: 'Z790 Extreme', price: 5200000, performance: 48, type: 'extreme', socket: 'LGA1700', memSupport: 'DDR5', power: 28 },
                 { name: 'Z790 Godlike', price: 8500000, performance: 55, type: 'extreme', socket: 'LGA1700', memSupport: 'DDR5', power: 35 },
                 
-                // AMD AM4 Budget-Mid
-                { name: 'A320M Basic', price: 750000, performance: 12, type: 'budget', socket: 'AM4', memSupport: 'DDR4', power: 8 },
+                // AMD AM4 (Ryzen 2000-5000 Series)
+                { name: 'A320M Basic', price: 650000, performance: 10, type: 'budget', socket: 'AM4', memSupport: 'DDR4', power: 6 },
+                { name: 'A320M WiFi', price: 750000, performance: 12, type: 'budget', socket: 'AM4', memSupport: 'DDR4', power: 8 },
+                { name: 'B350M Pro', price: 850000, performance: 15, type: 'budget', socket: 'AM4', memSupport: 'DDR4', power: 8 },
+                { name: 'B450M Basic', price: 950000, performance: 16, type: 'budget', socket: 'AM4', memSupport: 'DDR4', power: 9 },
                 { name: 'B450M Pro', price: 1050000, performance: 18, type: 'budget', socket: 'AM4', memSupport: 'DDR4', power: 10 },
+                { name: 'B450 Gaming', price: 1350000, performance: 20, type: 'mid', socket: 'AM4', memSupport: 'DDR4', power: 12 },
+                { name: 'B550M Basic', price: 1150000, performance: 20, type: 'mid', socket: 'AM4', memSupport: 'DDR4', power: 10 },
                 { name: 'B550M Pro', price: 1350000, performance: 22, type: 'mid', socket: 'AM4', memSupport: 'DDR4', power: 12 },
                 { name: 'B550 Gaming', price: 1850000, performance: 28, type: 'mid', socket: 'AM4', memSupport: 'DDR4', power: 15 },
+                { name: 'B550 Pro WiFi', price: 2150000, performance: 30, type: 'mid', socket: 'AM4', memSupport: 'DDR4', power: 16 },
+                { name: 'X470 Gaming', price: 1950000, performance: 26, type: 'mid', socket: 'AM4', memSupport: 'DDR4', power: 14 },
+                { name: 'X470 Pro WiFi', price: 2350000, performance: 30, type: 'mid', socket: 'AM4', memSupport: 'DDR4', power: 16 },
                 { name: 'X570 Gaming', price: 2650000, performance: 35, type: 'high', socket: 'AM4', memSupport: 'DDR4', power: 18 },
                 { name: 'X570 Pro WiFi', price: 3450000, performance: 38, type: 'high', socket: 'AM4', memSupport: 'DDR4', power: 20 },
+                { name: 'X570 Extreme', price: 4650000, performance: 42, type: 'extreme', socket: 'AM4', memSupport: 'DDR4', power: 24 },
                 
-                // AMD AM5
+                // AMD AM5 (Ryzen 7000 Series)
+                { name: 'A620M Basic', price: 1650000, performance: 25, type: 'budget', socket: 'AM5', memSupport: 'DDR5', power: 12 },
+                { name: 'B650M Basic', price: 1950000, performance: 28, type: 'mid', socket: 'AM5', memSupport: 'DDR5', power: 14 },
                 { name: 'B650M Pro', price: 2200000, performance: 30, type: 'mid', socket: 'AM5', memSupport: 'DDR5', power: 15 },
                 { name: 'B650 Gaming', price: 2850000, performance: 35, type: 'mid', socket: 'AM5', memSupport: 'DDR5', power: 18 },
+                { name: 'B650E Pro WiFi', price: 3250000, performance: 38, type: 'high', socket: 'AM5', memSupport: 'DDR5', power: 20 },
+                { name: 'X670 Gaming', price: 3650000, performance: 40, type: 'high', socket: 'AM5', memSupport: 'DDR5', power: 20 },
                 { name: 'X670E Gaming', price: 4200000, performance: 45, type: 'high', socket: 'AM5', memSupport: 'DDR5', power: 22 },
+                { name: 'X670E Pro WiFi', price: 5200000, performance: 48, type: 'extreme', socket: 'AM5', memSupport: 'DDR5', power: 25 },
                 { name: 'X670E Extreme', price: 6500000, performance: 52, type: 'extreme', socket: 'AM5', memSupport: 'DDR5', power: 28 },
                 
                 // Server/Workstation
                 { name: 'Server Board LGA4189', price: 8500000, performance: 60, type: 'server', socket: 'LGA4189', memSupport: 'DDR5', power: 40 },
-                { name: 'Workstation TRX40', price: 12500000, performance: 65, type: 'server', socket: 'TRX40', memSupport: 'DDR4', power: 45 }
+                { name: 'Workstation TRX40', price: 12500000, performance: 65, type: 'server', socket: 'TRX40', memSupport: 'DDR4', power: 45 },
+                { name: 'Workstation WRX80', price: 15500000, performance: 70, type: 'server', socket: 'sWRX8', memSupport: 'DDR4', power: 50 }
             ],
             psu: [
                 // Budget PSUs
@@ -1199,5 +1319,5 @@
             document.getElementById('case-study-modal').classList.add('hidden');
         }
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'972fac93d0721333',t:'MTc1NTgzNzQzOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97f4ea3911f85e2b',t:'MTc1NzkwNTY1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
